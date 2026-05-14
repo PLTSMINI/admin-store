@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Admin Panel | SelerStore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c10;
+            color: #eef2ff;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .header {
+            background: rgba(10,12,16,0.95);
+            border-bottom: 1px solid #252836;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #facc15, #ff8c00);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .admin-badge {
+            background: #facc15;
+            color: #0a0c10;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: #facc15;
+            color: #0a0c10;
+        }
+        .btn-primary:hover {
+            background: #ffd93d;
+            transform: scale(0.97);
+        }
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #ef4444;
+        }
+        .btn-secondary {
+            background: #252836;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #3b3f4e;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 28px;
+            margin: 28px 0;
+        }
+        .card {
+            background: #12141c;
+            border-radius: 24px;
+            border: 1px solid #252836;
+            padding: 24px;
+        }
+        .card h3 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #facc15;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: #181b22;
+            border: 1px solid #2d303c;
+            border-radius: 16px;
+            color: white;
+            font-family: inherit;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #facc15;
+        }
+        .image-upload-area {
+            background: #181b22;
+            border: 2px dashed #2d303c;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .image-upload-area:hover {
+            border-color: #facc15;
+        }
+        .image-preview-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .image-preview-item {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #252836;
+        }
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .remove-image {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc2626;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        .banner-preview-area {
+            margin-top: 12px;
+            padding: 12px;
+            background: #0e1017;
+            border-radius: 16px;
+            text-align: center;
+        }
+        .banner-preview-area img {
+            max-width: 100%;
+            border-radius: 16px;
+            margin-top: 8px;
+        }
+        .product-list {
+            margin-top: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .product-item {
+            background: #0e1017;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            transition: 0.2s;
+        }
+        .product-item:hover {
+            background: #1a1d26;
+        }
+        .product-info {
+            flex: 1;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .product-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        .product-details strong {
+            font-size: 1rem;
+        }
+        .product-details small {
+            color: #facc15;
+            display: block;
+        }
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .icon-btn {
+            background: #252836;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: white;
+            transition: 0.2s;
+        }
+        .icon-btn:hover {
+            background: #facc15;
+            color: #0a0c10;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: #12141c;
+            border-radius: 28px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #252836;
+        }
+        .login-container input {
+            width: 100%;
+            padding: 14px;
+            background: #181b22;
+            border: 1px solid #2d303c;
+            border-radius: 60px;
+            color: white;
+            margin: 16px 0;
+        }
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: #facc15;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 1100;
+            transition: transform 0.3s ease;
+            border-left: 3px solid #facc15;
+        }
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .sold-counter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sold-counter input {
+            width: 100px;
+        }
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .product-item { flex-direction: column; align-items: stretch; }
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+    </style>
+</head>
+<body id="adminApp">
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-shield-alt"></i> SelerStore Admin</h1>
+                </div>
+                <div>
+                    <span class="admin-badge" id="adminStatus"><i class="fas fa-lock"></i> Belum Login</span>
+                    <button id="logoutBtn" style="display:none; margin-left:12px;" class="btn-secondary"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="adminContent" style="display: none;">
+        <div class="grid-2">
+            <!-- Panel Tambah/Edit Produk -->
+            <div class="card">
+                <h3><i class="fas fa-plus-circle"></i> Tambah / Edit Produk</h3>
+                <input type="hidden" id="editId" value="">
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Nama Produk</label>
+                    <input type="text" id="prodName" placeholder="Contoh: Jaket Seler Premium">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-dollar-sign"></i> Harga (Rp)</label>
+                    <input type="number" id="prodPrice" placeholder="499000">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-folder"></i> Kategori</label>
+                    <input type="text" id="prodCategory" placeholder="Fashion, Elektronik, dll">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-chart-line"></i> Jumlah Terjual</label>
+                    <input type="number" id="prodSold" placeholder="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Deskripsi Produk</label>
+                    <textarea id="prodDescription" placeholder="Deskripsi lengkap produk..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-book-open"></i> Cara Penggunaan</label>
+                    <textarea id="prodHowToUse" placeholder="Cara menggunakan produk..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-whatsapp"></i> Link Checkout (WhatsApp / pembayaran)</label>
+                    <input type="text" id="prodCheckoutLink" placeholder="https://wa.me/628xxxx?text=Order">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-images"></i> Gambar Produk (multiple)</label>
+                    <div class="image-upload-area" id="imageUploadArea">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2rem;"></i>
+                        <p>Klik atau drag & drop untuk upload gambar</p>
+                        <input type="file" id="prodImageFiles" accept="image/*" multiple style="display:none;">
+                    </div>
+                    <div id="imagePreviewContainer" class="image-preview-grid"></div>
+                </div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+                    <button id="addProductBtn" class="btn btn-primary"><i class="fas fa-save"></i> Tambah Produk</button>
+                    <button id="updateProductBtn" class="btn btn-primary" style="display:none;"><i class="fas fa-pen"></i> Update Produk</button>
+                    <button id="cancelEditBtn" class="btn btn-secondary" style="display:none;">Batal</button>
+                </div>
+            </div>
+
+            <!-- Panel Pengaturan Toko & Banner -->
+            <div class="card">
+                <h3><i class="fas fa-store"></i> Pengaturan Toko</h3>
+                <div class="form-group">
+                    <label><i class="fas fa-signature"></i> Nama Toko</label>
+                    <input type="text" id="storeName" placeholder="Nama Toko" value="SelerStore">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> Banner Toko (Upload Gambar)</label>
+                    <div class="image-upload-area" id="bannerUploadArea">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2rem;"></i>
+                        <p>Klik atau drag & drop untuk upload banner</p>
+                        <input type="file" id="bannerImageFile" accept="image/*" style="display:none;">
+                    </div>
+                    <div class="banner-preview-area" id="bannerPreviewArea">
+                        <small>Preview banner saat ini:</small>
+                        <img id="bannerPreviewImg" src="" style="max-width:100%; border-radius:16px; margin-top:8px;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-whatsapp"></i> No WhatsApp (untuk link sosial)</label>
+                    <input type="text" id="whatsappInput" placeholder="628123456789">
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-github"></i> Username GitHub</label>
+                    <input type="text" id="githubInput" placeholder="username">
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-instagram"></i> Username Instagram</label>
+                    <input type="text" id="instagramInput" placeholder="username">
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-tiktok"></i> Username TikTok</label>
+                    <input type="text" id="tiktokInput" placeholder="username">
+                </div>
+                <button id="saveSettingsBtn" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Pengaturan</button>
+            </div>
+        </div>
+
+        <!-- Daftar Produk -->
+        <div class="card" style="margin-bottom: 40px;">
+            <h3><i class="fas fa-list-ul"></i> Daftar Produk</h3>
+            <div id="productListContainer" class="product-list"></div>
+        </div>
+    </div>
+
+    <!-- Login Box -->
+    <div id="loginBox" class="login-container">
+        <i class="fas fa-lock" style="font-size: 3rem; color: #facc15;"></i>
+        <h2 style="margin: 20px 0;">Admin Login</h2>
+        <p style="color: #9ca3af; margin-bottom: 20px;">Masuk untuk mengelola produk & toko</p>
+        <input type="password" id="loginPassword" placeholder="Masukkan password admin">
+        <button id="loginBtn" class="btn btn-primary" style="width:100%;"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <p style="margin-top: 20px; font-size: 0.8rem; color:#6b7280;">Default password: <strong style="color:#facc15;">admin123</strong></p>
+    </div>
+
+    <div id="toastMsg" class="toast-notification"></div>
+
+    <script>
+        let products = [];
+        let isLoggedIn = false;
+        let currentImageFiles = [];
+        let existingImages = [];
+        let currentBannerFile = null;
+        let currentBannerDataUrl = "";
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById("toastMsg");
+            toast.textContent = message;
+            toast.style.borderLeftColor = isError ? "#ef4444" : "#facc15";
+            toast.style.color = isError ? "#f87171" : "#facc15";
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+
+        function loadProductsFromStorage() {
+            const stored = localStorage.getItem("seler_products");
+            if (stored) {
+                products = JSON.parse(stored);
+            } else {
+                products = [
+                    { 
+                        id: 1, name: "Jaket Seler Black", price: 499000, category: "Fashion", sold: 127,
+                        images: ["https://placehold.co/400x400/1e293b/facc15?text=Jaket+1", "https://placehold.co/400x400/252836/facc15?text=Jaket+2"],
+                        description: "Jaket premium berbahan fleece anti air, nyaman dipakai sehari-hari.",
+                        howToUse: "Cuci dengan tangan, jangan gunakan pemutih.",
+                        checkoutLink: "https://wa.me/628123456789?text=Order%20Jaket",
+                        ratings: []
+                    },
+                    { 
+                        id: 2, name: "Sepatu Shadow", price: 799000, category: "Footwear", sold: 89,
+                        images: ["https://placehold.co/400x400/1e293b/facc15?text=Sepatu+1", "https://placehold.co/400x400/252836/facc15?text=Sepatu+2"],
+                        description: "Sepatu lari dengan sol empuk dan desain aerodinamis.",
+                        howToUse: "Gunakan kaos kaki, hindari air hujan.",
+                        checkoutLink: "https://wa.me/628123456789?text=Order%20Sepatu",
+                        ratings: []
+                    },
+                    { 
+                        id: 3, name: "Smartwatch Pro", price: 1250000, category: "Gadget", sold: 234,
+                        images: ["https://placehold.co/400x400/1e293b/facc15?text=Watch+1", "https://placehold.co/400x400/252836/facc15?text=Watch+2"],
+                        description: "Smartwatch with heart rate monitor, GPS, tahan air IP68.",
+                        howToUse: "Charge 2 jam pertama, pairing dengan bluetooth.",
+                        checkoutLink: "https://wa.me/628123456789?text=Order%20Watch",
+                        ratings: []
+                    }
+                ];
+                saveProductsToStorage();
+            }
+            renderProductList();
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem("seler_products", JSON.stringify(products));
+            window.dispatchEvent(new StorageEvent('storage', { key: 'seler_products' }));
+        }
+
+        function loadSettingsToForm() {
+            const settings = localStorage.getItem("seler_settings");
+            if (settings) {
+                const s = JSON.parse(settings);
+                document.getElementById("storeName").value = s.storeName || "SelerStore";
+                document.getElementById("whatsappInput").value = s.whatsapp || "";
+                document.getElementById("githubInput").value = s.github || "";
+                document.getElementById("instagramInput").value = s.instagram || "";
+                document.getElementById("tiktokInput").value = s.tiktok || "";
+                if (s.bannerImage) {
+                    document.getElementById("bannerPreviewImg").src = s.bannerImage;
+                    currentBannerDataUrl = s.bannerImage;
+                } else {
+                    document.getElementById("bannerPreviewImg").src = "https://placehold.co/1200x400/1e293b/facc15?text=SelerStore";
+                }
+            }
+        }
+
+        async function saveSettings() {
+            let bannerImageValue = currentBannerDataUrl;
+            if (currentBannerFile) {
+                bannerImageValue = await readFileAsDataURL(currentBannerFile);
+                currentBannerDataUrl = bannerImageValue;
+                currentBannerFile = null;
+            }
+            const settings = {
+                storeName: document.getElementById("storeName").value,
+                bannerImage: bannerImageValue,
+                whatsapp: document.getElementById("whatsappInput").value,
+                github: document.getElementById("githubInput").value,
+                instagram: document.getElementById("instagramInput").value,
+                tiktok: document.getElementById("tiktokInput").value
+            };
+            localStorage.setItem("seler_settings", JSON.stringify(settings));
+            document.getElementById("bannerPreviewImg").src = bannerImageValue || "https://placehold.co/1200x400/1e293b/facc15?text=SelerStore";
+            showToast("Pengaturan berhasil disimpan!");
+        }
+
+        function renderProductList() {
+            const container = document.getElementById("productListContainer");
+            if (!container) return;
+            if (products.length === 0) {
+                container.innerHTML = "<div style='text-align:center; padding:40px;'>Belum ada produk</div>";
+                return;
+            }
+            let html = "";
+            products.forEach(prod => {
+                const firstImage = prod.images && prod.images[0] ? prod.images[0] : "https://placehold.co/50x50/2d2f3a/facc15?text=?";
+                html += `
+                    <div class="product-item">
+                        <div class="product-info">
+                            <img src="${firstImage}" onerror="this.src='https://placehold.co/50x50/2d2f3a/facc15?text=?'">
+                            <div class="product-details">
+                                <strong>${prod.name}</strong>
+                                <small>Rp ${prod.price.toLocaleString()} | ${prod.category}</small>
+                                <small style="font-size:0.7rem;">📷 ${prod.images ? prod.images.length : 0} gambar | 🛒 Terjual ${prod.sold || 0}</small>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="icon-btn edit-product" data-id="${prod.id}" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="icon-btn delete-product" data-id="${prod.id}" title="Hapus" style="color:#f87171;"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            document.querySelectorAll('.edit-product').forEach(btn => {
+                btn.addEventListener('click', () => editProduct(parseInt(btn.dataset.id)));
+            });
+            document.querySelectorAll('.delete-product').forEach(btn => {
+                btn.addEventListener('click', () => deleteProduct(parseInt(btn.dataset.id)));
+            });
+        }
+
+        function editProduct(id) {
+            const prod = products.find(p => p.id === id);
+            if (prod) {
+                document.getElementById("editId").value = prod.id;
+                document.getElementById("prodName").value = prod.name;
+                document.getElementById("prodPrice").value = prod.price;
+                document.getElementById("prodCategory").value = prod.category;
+                document.getElementById("prodSold").value = prod.sold || 0;
+                document.getElementById("prodDescription").value = prod.description || "";
+                document.getElementById("prodHowToUse").value = prod.howToUse || "";
+                document.getElementById("prodCheckoutLink").value = prod.checkoutLink || "";
+                
+                existingImages = prod.images ? [...prod.images] : [];
+                renderImagePreview(existingImages);
+                
+                document.getElementById("addProductBtn").style.display = "none";
+                document.getElementById("updateProductBtn").style.display = "inline-block";
+                document.getElementById("cancelEditBtn").style.display = "inline-block";
+            }
+        }
+
+        function renderImagePreview(images) {
+            const container = document.getElementById("imagePreviewContainer");
+            if (!images || images.length === 0) {
+                container.innerHTML = "";
+                return;
+            }
+            let html = "";
+            images.forEach((img, idx) => {
+                html += `
+                    <div class="image-preview-item">
+                        <img src="${img}" onerror="this.src='https://placehold.co/80x80/2d2f3a/facc15?text=Error'">
+                        <button class="remove-image" data-index="${idx}"><i class="fas fa-times"></i></button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            document.querySelectorAll('.remove-image').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = parseInt(btn.dataset.index);
+                    if (!isNaN(idx)) {
+                        if (existingImages && existingImages[idx]) {
+                            existingImages.splice(idx, 1);
+                            renderImagePreview(existingImages);
+                        }
+                    }
+                });
+            });
+        }
+
+        function deleteProduct(id) {
+            if (confirm("Yakin hapus produk ini?")) {
+                products = products.filter(p => p.id !== id);
+                saveProductsToStorage();
+                renderProductList();
+                showToast("Produk berhasil dihapus");
+            }
+        }
+
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function addOrUpdateProduct() {
+            const name = document.getElementById("prodName").value.trim();
+            const price = parseInt(document.getElementById("prodPrice").value);
+            const category = document.getElementById("prodCategory").value.trim();
+            const sold = parseInt(document.getElementById("prodSold").value) || 0;
+            const description = document.getElementById("prodDescription").value.trim();
+            const howToUse = document.getElementById("prodHowToUse").value.trim();
+            const checkoutLink = document.getElementById("prodCheckoutLink").value.trim();
+
+            if (!name || isNaN(price)) {
+                showToast("Nama dan harga harus diisi!", true);
+                return;
+            }
+
+            let finalImages = existingImages ? [...existingImages] : [];
+
+            if (currentImageFiles.length > 0) {
+                for (const file of currentImageFiles) {
+                    const imageUrl = await readFileAsDataURL(file);
+                    finalImages.push(imageUrl);
+                }
+                currentImageFiles = [];
+            }
+
+            if (finalImages.length === 0) {
+                finalImages = ["https://placehold.co/400x400/2d2f3a/facc15?text=Product"];
+            }
+
+            const editId = document.getElementById("editId").value;
+            if (editId) {
+                const index = products.findIndex(p => p.id === parseInt(editId));
+                if (index !== -1) {
+                    products[index] = {
+                        ...products[index],
+                        name, price, category, sold, description, howToUse, checkoutLink,
+                        images: finalImages,
+                        ratings: products[index].ratings || []
+                    };
+                    showToast("Produk berhasil diupdate!");
+                }
+                cancelEdit();
+            } else {
+                const newId = Date.now();
+                products.push({
+                    id: newId, name, price, category, sold, description, howToUse, checkoutLink,
+                    images: finalImages,
+                    ratings: []
+                });
+                showToast("Produk berhasil ditambahkan!");
+            }
+            saveProductsToStorage();
+            renderProductList();
+            clearProductForm();
+        }
+
+        function clearProductForm() {
+            document.getElementById("editId").value = "";
+            document.getElementById("prodName").value = "";
+            document.getElementById("prodPrice").value = "";
+            document.getElementById("prodCategory").value = "";
+            document.getElementById("prodSold").value = "0";
+            document.getElementById("prodDescription").value = "";
+            document.getElementById("prodHowToUse").value = "";
+            document.getElementById("prodCheckoutLink").value = "";
+            document.getElementById("imagePreviewContainer").innerHTML = "";
+            document.getElementById("prodImageFiles").value = "";
+            existingImages = [];
+            currentImageFiles = [];
+            document.getElementById("addProductBtn").style.display = "inline-block";
+            document.getElementById("updateProductBtn").style.display = "none";
+            document.getElementById("cancelEditBtn").style.display = "none";
+        }
+
+        function cancelEdit() {
+            clearProductForm();
+        }
+
+        // Image upload handlers
+        const uploadArea = document.getElementById("imageUploadArea");
+        const fileInput = document.getElementById("prodImageFiles");
+
+        if (uploadArea) {
+            uploadArea.addEventListener("click", () => fileInput.click());
+            uploadArea.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = "#facc15";
+            });
+            uploadArea.addEventListener("dragleave", () => {
+                uploadArea.style.borderColor = "#2d303c";
+            });
+            uploadArea.addEventListener("drop", (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = "#2d303c";
+                const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith("image/"));
+                handleImageFiles(files);
+            });
+        }
+        
+        if (fileInput) {
+            fileInput.addEventListener("change", (e) => {
+                handleImageFiles(Array.from(e.target.files));
+            });
+        }
+
+        function handleImageFiles(files) {
+            currentImageFiles.push(...files);
+            const previewImages = [...existingImages];
+            files.forEach(file => {
+                const url = URL.createObjectURL(file);
+                previewImages.push(url);
+            });
+            renderImagePreview(previewImages);
+            if (fileInput) fileInput.value = "";
+        }
+
+        // Banner upload handlers
+        const bannerUploadArea = document.getElementById("bannerUploadArea");
+        const bannerFileInput = document.getElementById("bannerImageFile");
+
+        if (bannerUploadArea) {
+            bannerUploadArea.addEventListener("click", () => bannerFileInput.click());
+            bannerUploadArea.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                bannerUploadArea.style.borderColor = "#facc15";
+            });
+            bannerUploadArea.addEventListener("dragleave", () => {
+                bannerUploadArea.style.borderColor = "#2d303c";
+            });
+            bannerUploadArea.addEventListener("drop", (e) => {
+                e.preventDefault();
+                bannerUploadArea.style.borderColor = "#2d303c";
+                const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith("image/"));
+                if (files.length > 0) {
+                    handleBannerFile(files[0]);
+                }
+            });
+        }
+
+        if (bannerFileInput) {
+            bannerFileInput.addEventListener("change", (e) => {
+                if (e.target.files.length > 0) {
+                    handleBannerFile(e.target.files[0]);
+                }
+            });
+        }
+
+        function handleBannerFile(file) {
+            currentBannerFile = file;
+            const previewUrl = URL.createObjectURL(file);
+            document.getElementById("bannerPreviewImg").src = previewUrl;
+            showToast("Banner siap disimpan, klik Simpan Pengaturan");
+        }
+
+        document.getElementById("addProductBtn")?.addEventListener("click", addOrUpdateProduct);
+        document.getElementById("updateProductBtn")?.addEventListener("click", addOrUpdateProduct);
+        document.getElementById("cancelEditBtn")?.addEventListener("click", cancelEdit);
+        document.getElementById("saveSettingsBtn")?.addEventListener("click", saveSettings);
+
+        // Login Logic
+        function checkLoginStatus() {
+            const logged = localStorage.getItem("seler_admin_logged");
+            if (logged === "true") {
+                isLoggedIn = true;
+                document.getElementById("loginBox").style.display = "none";
+                document.getElementById("adminContent").style.display = "block";
+                document.getElementById("adminStatus").innerHTML = '<i class="fas fa-check-circle"></i> Admin Aktif';
+                document.getElementById("logoutBtn").style.display = "inline-block";
+                loadProductsFromStorage();
+                loadSettingsToForm();
+            } else {
+                isLoggedIn = false;
+                document.getElementById("loginBox").style.display = "block";
+                document.getElementById("adminContent").style.display = "none";
+                document.getElementById("adminStatus").innerHTML = '<i class="fas fa-lock"></i> Belum Login';
+                document.getElementById("logoutBtn").style.display = "none";
+            }
+        }
+
+        document.getElementById("loginBtn")?.addEventListener("click", () => {
+            const pwd = document.getElementById("loginPassword").value;
+            if (pwd === "admin123") {
+                localStorage.setItem("seler_admin_logged", "true");
+                checkLoginStatus();
+                showToast("Login berhasil!");
+            } else {
+                showToast("Password salah! Gunakan: admin123", true);
+            }
+        });
+
+        document.getElementById("logoutBtn")?.addEventListener("click", () => {
+            localStorage.removeItem("seler_admin_logged");
+            checkLoginStatus();
+            showToast("Logout berhasil");
+        });
+
+        checkLoginStatus();
+    </script>
+</body>
+</html>
